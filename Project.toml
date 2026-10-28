@@ -1,0 +1,27 @@
+name = "PaperPlots"
+uuid = "8f3c2a71-5d4e-4b9a-9c1e-2f6d7a0b4e13"
+version = "0.1.0"
+authors = ["Takis Angelides <takis.angelides@awi.de>"]
+
+[deps]
+CairoMakie = "13f3f980-e62b-5c42-98c6-ff1f3baf88f0"
+ColorSchemes = "35d6a980-a343-548e-a6ea-1d62b119f2f4"
+LaTeXStrings = "b964fa9f-0449-5b57-a5c2-d3ea65f4040f"
+Makie = "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a"
+Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
+Reexport = "189a3867-3050-52da-a836-e630ba90ab69"
+
+[compat]
+CairoMakie = "0.15"
+ColorSchemes = "3"
+LaTeXStrings = "1"
+Makie = "0.24"
+Printf = "1"
+Reexport = "1"
+julia = "1.10"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]
