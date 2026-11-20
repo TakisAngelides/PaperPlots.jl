@@ -47,6 +47,13 @@ using Test
         @test hm.lowclip[] !== Makie.automatic && hm.highclip[] !== Makie.automatic
         cb = paper_colorbar(fig[1, 2], hm)
         @test cb.ticks[][2] == ["0.1", "1", "10"]
+
+        # NaN cells stay NaN (drawn in nan_color) under either nonpositive choice; only values <= 0 move
+        qn = [NaN 0.0; 1.0 100.0]
+        zc = heatmapclip!(ax, 1:2, 1:2, qn; scale = :log, colorrange = (0.1, 10), nonpositive = :clip)[3][]
+        zn = heatmapclip!(ax, 1:2, 1:2, qn; scale = :log, colorrange = (0.1, 10), nonpositive = :nan)[3][]
+        @test isnan(zc[1, 1]) && zc[1, 2] < 0.1 && zc[2, :] == [1.0, 100.0]
+        @test isnan(zn[1, 1]) && isnan(zn[1, 2]) && zn[2, :] == [1.0, 100.0]
     end
 
     @testset "diverging maps are centred" begin

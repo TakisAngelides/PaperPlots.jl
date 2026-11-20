@@ -112,9 +112,10 @@ function heatmapclip!(ax, args...; colorrange = nothing, colormap = nothing, sca
     end
     cg = isnothing(nbins) ? cgrad(cmap) : _binned(cmap, nbins)
 
-    # 4. log10 of values <= 0 is undefined: send them below the range or hide them
+    # 4. log10 of values <= 0 is undefined: send them below the range or hide them.
+    #    NaN fails both v > 0 and v <= 0, so test v <= 0 and NaN cells stay NaN (nan_color).
     prepare(zz) = scale === :log ?
-        map(v -> v > 0 ? v : (nonpositive === :clip ? lo / 10 : NaN), zz) : zz
+        map(v -> v <= 0 ? (nonpositive === :clip ? lo / 10 : NaN) : v, zz) : zz
     zplot = z isa Observable ? lift(prepare, z) : prepare(z)
 
     # 5. Clip colours only where the data leave the range
