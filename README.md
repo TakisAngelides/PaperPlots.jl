@@ -22,25 +22,29 @@ The clip and log-colour ideas follow `heatmapclip!` and `gencol_log` in
 
 ## Install
 
-Requires Julia ≥ 1.10. Clone once:
-
-```bash
-git clone git@github.com:TakisAngelides/Visualization_for_papers.git ~/Visualization_for_papers
-```
-
-In the Julia environment of a paper (e.g. `julia --project=.` in the paper's
-repository), add it as a development package, so that updates to this repository
-are picked up without reinstalling:
+Requires Julia ≥ 1.10. In the Julia environment of a paper (e.g. `julia --project=.`
+in the paper's repository), add it from GitHub:
 
 ```julia
 using Pkg
-Pkg.develop(path = expanduser("~/Visualization_for_papers"))
+Pkg.add(url = "https://github.com/TakisAngelides/PaperPlots.jl")
+```
+
+To work on the package itself, clone it and add it as a development package, so that
+changes are picked up without reinstalling:
+
+```bash
+git clone https://github.com/TakisAngelides/PaperPlots.jl.git ~/PaperPlots.jl
+```
+
+```julia
+Pkg.develop(path = expanduser("~/PaperPlots.jl"))
 ```
 
 To check that it works, run the tests (they also run all the examples):
 
 ```bash
-cd ~/Visualization_for_papers
+cd ~/PaperPlots.jl
 julia --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.test()'
 ```
 
@@ -210,3 +214,7 @@ src/animation.jl    animate_field
 examples/           one script per figure type
 test/runtests.jl    unit tests + runs all examples headless
 ```
+
+## Licence
+
+MIT, see `LICENSE`.
